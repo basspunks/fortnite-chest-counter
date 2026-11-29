@@ -209,7 +209,7 @@ function show(state: ShownState): void {
   (byId('clean-replays') as HTMLButtonElement).disabled = files.old === 0 || state.replay.status === 'checking';
   input('lock').checked = state.locked;
   byId('message').textContent = state.message;
-  byId('gear').style.color = state.message === '' ? '' : 'var(--bad)';
+  byId('gear').style.color = state.message === '' ? '' : 'var(--bad-text)';
 }
 
 function showHistory(state: ShownState): void {
@@ -293,7 +293,7 @@ const KIND_SHORT: Readonly<Record<string, string>> = {
   'pirate-shop': 'Pirate Shop',
 };
 
-/** A row of prize tiles: picture, name, kind. Found in a replay = gold border and ✓; ticked by hand = ✓ only. */
+/** A row of prize tiles: picture, name, kind. Found in a replay = green ring and ✓; ticked by hand = ✓ only. */
 function tiles(prizes: readonly { id: string; name: string; kind: string; found: boolean; ticked: boolean; image: string }[]): HTMLElement {
   const grid = part('', 'tiles', 'div');
   for (const prize of prizes) {
@@ -340,12 +340,10 @@ const KIND_LABELS: Readonly<Record<string, string>> = { normal: 'Normal', rare: 
 /** Each kind of chest in a colour of its own, the same in every theme. */
 const KIND_COLOURS: Readonly<Record<string, string>> = { normal: '#d9d4c7', rare: '#5aa9ff', spirit: '#b57bff', poster: '#ff7ac6', buried: '#c99a5b', other: '#7c8494' };
 
-/** A big number of the report, with its name, an icon and a line under it. */
-function kpi(name: string, iconName: string, value: string, below: string, main = false): HTMLElement {
+/** A number of the report, with its name above and a line under it. */
+function kpi(name: string, value: string, below: string, main = false): HTMLElement {
   const tile = part('', `kpi${main ? ' main' : ''}`, 'div');
-  const label = part('', 'k-label');
-  label.append(icon(iconName), name);
-  tile.append(label, part(value, '', 'b'), part(below, 'k-sub'));
+  tile.append(part(name, 'k-label'), part(value, '', 'b'), part(below, 'k-sub'));
   return tile;
 }
 
@@ -389,7 +387,7 @@ function showStats(state: ShownState): void {
     head.append(icon('bolt'), live ? `Treasure Hour now · ${dhm(hour.endMs - now)} left` : `Next Treasure Hour ${when(hour.startMs)}`);
     const boosts = part('', 'boosts', 'div');
     for (const [kind, times] of Object.entries(hour.boosts)) boosts.append(part(`${KIND_SHORT[kind] ?? kind} ×${times}`, 'chip'));
-    banner.replaceChildren(head, part(live ? `Until ${when(hour.endMs)}: chests count at boosted odds.` : `In ${dhm(hour.startMs - now)}. Boosted odds:`, 'hint'), boosts);
+    banner.replaceChildren(head, part(live ? `Until ${when(hour.endMs)}: chests count at boosted odds.` : `In ${dhm(hour.startMs - now)}`, 'hint'), boosts);
   }
   banner.classList.toggle('on', !!hour && hour.startMs <= now);
 
@@ -422,11 +420,11 @@ function showStats(state: ShownState): void {
 
   const r = stats.report;
   byId('kpis').replaceChildren(
-    kpi('Chests in total', 'chest', formatNumber(r.totalChests), r.manualChests !== 0 ? `${formatNumber(r.manualChests)} added by hand` : 'in counted matches', true),
-    kpi('Matches', 'flag', formatNumber(r.matches), r.skipped > 0 ? `+ ${r.skipped} in other modes` : 'counted'),
-    kpi('Per match', 'stats', r.average === null ? '–' : r.average.toFixed(1), 'on average'),
-    kpi('Best match', 'trophy', String(r.best), 'chests'),
-    kpi('Treasures', 'gem', String(r.treasures), r.chestsPerTreasure === null ? 'none found yet' : `1 every ${Math.round(r.chestsPerTreasure)} chests`),
+    kpi('Chests in total', formatNumber(r.totalChests), r.manualChests !== 0 ? `${formatNumber(r.manualChests)} by hand` : '', true),
+    kpi('Matches', formatNumber(r.matches), r.skipped > 0 ? `+${r.skipped} other modes` : ''),
+    kpi('Per match', r.average === null ? '–' : r.average.toFixed(1), ''),
+    kpi('Best match', String(r.best), ''),
+    kpi('Treasures', String(r.treasures), r.chestsPerTreasure === null ? 'none yet' : `1 per ${Math.round(r.chestsPerTreasure)} chests`),
   );
 
   const kinds = Object.entries(r.kinds).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
@@ -681,7 +679,7 @@ input('notifications').addEventListener('change', () => app.notifications(input(
 byId('install-update').addEventListener('click', () => app.installUpdate());
 byId('copy-obs').addEventListener('click', () => {
   app.copyObsPath();
-  byId('copy-obs').textContent = 'Copied ✓';
+  byId('copy-obs').textContent = 'Copied';
   setTimeout(() => (byId('copy-obs').textContent = 'Copy path'), 1500);
 });
 

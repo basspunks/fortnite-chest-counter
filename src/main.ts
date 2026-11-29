@@ -25,9 +25,9 @@ type View = 'counter' | 'settings';
 /** The bar's width at start; it then grows or shrinks to fit its numbers (see 'bar-width'). */
 const BAR_WIDTH = 340;
 const BAR_HEIGHT = { plain: 62, withHistory: 82, moving: 30 } as const;
-/** Settings: a narrow panel, or a big window for the Stats tab (cards side by side, the collection with pictures). */
-const SETTINGS_SIZE = [310, 580] as const;
-const STATS_SIZE = [800, 680] as const;
+/** Settings: one window for every tab, the tabs listed down its left side (Stats keeps its own entry in case it differs). */
+const SETTINGS_SIZE = [880, 660] as const;
+const STATS_SIZE = [880, 660] as const;
 
 /** What counted a chest, so the bar can show it. */
 export type CountedBy = 'sound' | 'screen' | 'key' | 'pad' | 'hand';

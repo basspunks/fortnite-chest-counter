@@ -17,23 +17,15 @@
       <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></symbol>
       <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3" /><rect x="3" y="14" width="4.5" height="6.5" rx="1.8" /><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.8" /></symbol>
       <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" /></symbol>
-      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" /></symbol>
       <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" /></symbol>
-      <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" /><path d="M4.5 4v3.5H8" /><path d="M10.5 9.3v5.4l4.2-2.7z" /></symbol>
       <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4l9 16H3z" /><path d="M12 10v4M12 17.2v.3" /></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></symbol>
       <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5" /><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7 14h10" /></symbol>
       <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5" /><path d="M12 7v3" /></symbol>
-      <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8" /><path d="M7 6.3a7.5 7.5 0 1 0 10 0" /></symbol>
-      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5h4" /></symbol>
-      <symbol id="i-cast" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2" /><path d="M8 21h8M12 17v4" /></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14" /></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></symbol>
-      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z" /><path d="M8 6H5a3 3 0 0 0 3 4.5M16 6h3a3 3 0 0 1-3 4.5M12 13v4M8.5 20.5h7" /></symbol>
-      <symbol id="i-gem" viewBox="0 0 24 24"><path d="M7 4h10l4 5-9 11L3 9z" /><path d="M3 9h18M10 4l2 16 2-16" /></symbol>
-      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
-      <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.8-2.4L3 15.5a1.6 1.6 0 0 1 2.4-2L8 15.5" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></symbol>
     </svg>
 
     <!-- The overlay bar. The mouse goes through it, except over the settings button and while the position is unlocked. -->
@@ -66,246 +58,253 @@
     </main>
 
     <main id="settings">
-      <header>
-        <span class="brand"><span class="coin"></span>Chest Counter<span id="app-version" class="version"></span></span>
+      <aside class="side">
+        <div class="brand">Chest Counter<span id="app-version" class="version"></span></div>
+        <nav>
+          <button data-tab="sound"><svg class="i"><use href="#i-chest" /></svg><span>Counting</span></button>
+          <button data-tab="controls"><svg class="i"><use href="#i-gamepad" /></svg><span>Controls</span></button>
+          <button data-tab="look"><svg class="i"><use href="#i-brush" /></svg><span>Display</span></button>
+          <button data-tab="stats"><svg class="i"><use href="#i-stats" /></svg><span>Stats</span></button>
+        </nav>
         <span id="live-pill" class="pill"></span>
-        <button id="back" class="icon" title="Close settings"><svg class="i"><use href="#i-close" /></svg></button>
-      </header>
+      </aside>
 
-      <nav>
-        <button data-tab="sound"><svg class="i"><use href="#i-chest" /></svg><span>Counting</span></button>
-        <button data-tab="controls"><svg class="i"><use href="#i-gamepad" /></svg><span>Controls</span></button>
-        <button data-tab="look"><svg class="i"><use href="#i-brush" /></svg><span>Display</span></button>
-        <button data-tab="stats"><svg class="i"><use href="#i-stats" /></svg><span>Stats</span></button>
-      </nav>
+      <div class="pane">
+        <header>
+          <button id="back" class="icon" title="Close settings (back to the bar)"><svg class="i"><use href="#i-close" /></svg></button>
+        </header>
 
-      <section class="tab" id="tab-sound">
-        <div class="card">
-          <label class="row switch-row head">
-            <span class="icon-tile"><svg class="i"><use href="#i-bolt" /></svg></span>
-            <span class="titles"><span class="title">Live counting</span><span class="sub-title">Counts chests during the match</span></span>
-            <input id="live-count" type="checkbox" class="switch" />
-          </label>
-          <div id="live-ways" class="live-ways">
-            <div class="way">
-              <label class="row switch-row">
-                <span class="icon-tile small"><svg class="i"><use href="#i-eye" /></svg></span>
-                <span class="titles"><span class="title">Read the screen</span><span class="sub-title">The "+XP CHEST" text</span></span>
-                <input id="screen-count" type="checkbox" class="switch" />
+        <div class="scroll">
+          <section class="tab" id="tab-sound">
+            <h1>Counting</h1>
+
+            <div class="group">
+              <label class="setting switch-row">
+                <span class="titles"><span class="title">Live counting</span><span class="sub-title">Counts chests during the match</span></span>
+                <input id="live-count" type="checkbox" class="switch" />
               </label>
-              <p class="status"><span id="screen-dot" class="dot"></span><span id="screen-status"></span></p>
-              <details class="more">
-                <summary>How it works</summary>
-                <p>During matches the counter looks at the small area right of the crosshair, five times a second, for the "+600 XP / CHEST" text. Nothing is recorded or sent: each look is dropped at once. Needs Windowed Fullscreen and the game in English (other languages later).</p>
-              </details>
-            </div>
-            <div class="way">
-              <label class="row switch-row">
-                <span class="icon-tile small"><svg class="i"><use href="#i-wave" /></svg></span>
-                <span class="titles"><span class="title">Listen to the game</span><span class="sub-title">For what the screen missed</span></span>
-                <input id="auto-count" type="checkbox" class="switch" />
-              </label>
-              <p class="status"><span id="sound-dot" class="dot"></span><span id="sound-status"></span></p>
-              <div class="slider">
-                <div class="row"><span>Sensitivity</span><span id="sensitivity-value" class="value"></span></div>
-                <input id="sensitivity" type="range" min="0" max="100" step="5" />
-                <div class="row ends"><span>Fewer false alarms</span><span>Catch more chests</span></div>
+              <div id="live-ways" class="live-ways">
+                <div class="way">
+                  <label class="switch-row">
+                    <span class="titles"><span class="title">Read the screen</span><span class="sub-title">The "+XP CHEST" text</span></span>
+                    <input id="screen-count" type="checkbox" class="switch" />
+                  </label>
+                  <p class="status"><span id="screen-dot" class="dot"></span><span id="screen-status"></span></p>
+                  <details class="more">
+                    <summary><svg class="i"><use href="#i-chevron" /></svg>How it works</summary>
+                    <p>Five times a second during matches, the counter looks right of the crosshair for "+600 XP / CHEST". Nothing is recorded or sent. Needs Windowed Fullscreen and the game in English.</p>
+                  </details>
+                </div>
+                <div class="way">
+                  <label class="switch-row">
+                    <span class="titles"><span class="title">Listen to the game</span><span class="sub-title">For what the screen missed</span></span>
+                    <input id="auto-count" type="checkbox" class="switch" />
+                  </label>
+                  <p class="status"><span id="sound-dot" class="dot"></span><span id="sound-status"></span></p>
+                  <div class="slider">
+                    <div class="slider-head"><span>Sensitivity</span><span id="sensitivity-value" class="value"></span></div>
+                    <input id="sensitivity" type="range" min="0" max="100" step="5" />
+                    <div class="slider-ends"><span>Fewer false alarms</span><span>Catch more chests</span></div>
+                  </div>
+                  <details class="more">
+                    <summary><svg class="i"><use href="#i-chevron" /></svg>How it works</summary>
+                    <p>A closed chest hums; when it opens, the hum stops and a short burst plays. Only Fortnite's own sound is heard, never Discord or music. A chest the screen already counted is not counted again.</p>
+                  </details>
+                </div>
+                <p id="fortnite-problem" class="note bad"></p>
               </div>
-              <details class="more">
-                <summary>How it works</summary>
-                <p>A closed chest hums; when it opens, the hum stops and a short burst plays. Only Fortnite's own sound is heard, never Discord, music or anything else on your PC. A chest the screen already counted is not counted again.</p>
-              </details>
             </div>
-            <p id="fortnite-problem" class="hint warn"></p>
-          </div>
+
+            <h2>Replays</h2>
+            <div class="group">
+              <div class="setting">
+                <div id="replay-summary" class="summary" hidden></div>
+                <p class="status"><span id="replay-dot" class="dot"></span><span id="replay-status"></span></p>
+                <p class="note">Needs Record Replays on in Fortnite (Settings → Game → Replays).</p>
+                <details class="more">
+                  <summary><svg class="i"><use href="#i-chevron" /></svg>FPS drops?</summary>
+                  <p>Turn Record Replays off: live counting works without it, only the exact count after each match is lost.</p>
+                </details>
+              </div>
+              <div class="setting split">
+                <span id="replay-files" class="note"></span>
+                <button id="clean-replays">Clean up…</button>
+              </div>
+              <label class="setting switch-row">
+                <span class="titles"><span class="title">Treasure hunt matches only</span><span class="sub-title">Other modes are listed but stay out of your totals</span></span>
+                <input id="only-hunt" type="checkbox" class="switch" />
+              </label>
+            </div>
+          </section>
+
+          <section class="tab" id="tab-controls">
+            <h1>Controls</h1>
+
+            <h2>Keyboard</h2>
+            <div class="group">
+              <div class="bind"><span>Add chest</span><button data-key="add"></button></div>
+              <div class="bind"><span>Undo</span><button data-key="undo"></button></div>
+              <div class="bind"><span>New match</span><button data-key="newMatch"></button></div>
+              <div class="bind"><span>Show / hide bar</span><button data-key="toggleBar"></button></div>
+            </div>
+            <p class="note after">Click, then press the new key; Esc cancels. A letter key bound here stops reaching the game.</p>
+
+            <h2>Controller</h2>
+            <p class="status"><span id="pad-dot" class="dot"></span><span id="pad-status"></span></p>
+            <div class="group">
+              <div class="bind">
+                <span>Add chest</span><button data-pad="add"></button><button class="icon" data-clear="add" title="Clear"><svg class="i"><use href="#i-close" /></svg></button>
+              </div>
+              <div class="bind">
+                <span>Undo</span><button data-pad="undo"></button><button class="icon" data-clear="undo" title="Clear"><svg class="i"><use href="#i-close" /></svg></button>
+              </div>
+              <div class="bind">
+                <span>New match</span><button data-pad="newMatch"></button><button class="icon" data-clear="newMatch" title="Clear"><svg class="i"><use href="#i-close" /></svg></button>
+              </div>
+              <div class="bind">
+                <span>Show / hide bar</span><button data-pad="toggleBar"></button><button class="icon" data-clear="toggleBar" title="Clear"><svg class="i"><use href="#i-close" /></svg></button>
+              </div>
+            </div>
+            <p class="note after">One button or a combination. I use View as Add chest LOL, it's up to you tho.</p>
+          </section>
+
+          <section class="tab" id="tab-look">
+            <h1>Display</h1>
+
+            <h2>Theme</h2>
+            <div class="themes">
+              <button data-theme-pick="dark"><span class="preview"><i></i><i><b></b><b></b></i></span><span class="name">Dark</span></button>
+              <button data-theme-pick="midnight"><span class="preview"><i></i><i><b></b><b></b></i></span><span class="name">Midnight</span></button>
+              <button data-theme-pick="storm"><span class="preview"><i></i><i><b></b><b></b></i></span><span class="name">Storm</span></button>
+            </div>
+
+            <h2>Bar</h2>
+            <div class="group">
+              <div class="setting slider">
+                <div class="slider-head"><span class="title">Background</span><span id="opacity-value" class="value"></span></div>
+                <input id="opacity" type="range" min="0" max="100" step="5" />
+              </div>
+              <label class="setting switch-row">
+                <span class="titles"><span class="title">Show last matches</span><span class="sub-title">A second row with your last matches and average</span></span>
+                <input id="show-history" type="checkbox" class="switch" />
+              </label>
+              <label class="setting switch-row">
+                <span class="titles"><span class="title">Cat mode</span><span class="sub-title">A cat with earphones finds your chests</span></span>
+                <input id="cat" type="checkbox" class="switch" />
+              </label>
+              <label class="setting switch-row">
+                <span class="titles"><span class="title">Lock position</span><span class="sub-title">Unlock, close settings and drag the bar</span></span>
+                <input id="lock" type="checkbox" class="switch" />
+              </label>
+            </div>
+
+            <h2>Startup</h2>
+            <div class="group">
+              <div class="setting">
+                <label class="switch-row">
+                  <span class="titles"><span class="title">Open with Fortnite</span><span class="sub-title">Waits next to the clock, shows the bar while the game runs</span></span>
+                  <input id="open-with-fortnite" type="checkbox" class="switch" />
+                </label>
+                <details class="more">
+                  <summary><svg class="i"><use href="#i-chevron" /></svg>More</summary>
+                  <p>Starts with Windows, hidden next to the clock, and shows the bar only while Fortnite runs. It hides a minute after the game closes, once the last replay is read. × on the bar only hides it; "Quit completely" (the icon next to the clock) stops it until you open it again.</p>
+                </details>
+              </div>
+              <label class="setting switch-row">
+                <span class="titles"><span class="title">Notifications</span><span class="sub-title">Treasure Hours and treasures found</span></span>
+                <input id="notifications" type="checkbox" class="switch" />
+              </label>
+            </div>
+
+            <h2>OBS / streaming</h2>
+            <div class="group">
+              <div class="setting">
+                <div class="split">
+                  <code id="obs-file" class="path"></code>
+                  <button id="copy-obs">Copy path</button>
+                </div>
+                <p class="note">In OBS: a Browser source, Local file, this file, 420 × 110.</p>
+              </div>
+            </div>
+
+            <div class="footer">
+              <div class="split">
+                <span id="update-status" class="note"></span>
+                <button id="install-update" class="primary" hidden><svg class="i"><use href="#i-download" /></svg>Update</button>
+                <button id="reset" class="link">Reset all settings</button>
+              </div>
+              <div id="update-bar" class="update-bar" hidden><div id="update-fill" class="update-fill"></div></div>
+            </div>
+          </section>
+
+          <section class="tab" id="tab-stats">
+            <div class="week">
+              <h1><span id="week-chip"></span><span id="week-title">Treasure hunt</span></h1>
+              <p id="week-ends" class="with-icon"></p>
+            </div>
+            <div id="hour-banner" class="banner"></div>
+
+            <div id="kpis" class="kpis"></div>
+
+            <div class="columns-2">
+              <div>
+                <h2>Your chances</h2>
+                <div id="chances" class="chances"></div>
+                <details class="more">
+                  <summary><svg class="i"><use href="#i-chevron" /></svg>How it works</summary>
+                  <p>The chance each prize has dropped for you at least once. Weekly prizes count this week's chests, the others the whole hunt; Treasure Hours count at boosted odds.</p>
+                </details>
+              </div>
+              <div>
+                <h2>Report</h2>
+                <div id="kinds" class="kinds"></div>
+                <div id="report" class="table"></div>
+                <div id="days" class="days"></div>
+              </div>
+            </div>
+
+            <h2>Collection</h2>
+            <div id="collection"></div>
+            <p class="note after">Green check: found in your replays. Got one another way? Click it to tick it.</p>
+
+            <h2>Chests from before</h2>
+            <div class="group">
+              <div class="setting split inputs">
+                <input id="add-chests" type="number" placeholder="Chests" step="1" />
+                <button id="add-chests-go">Add</button>
+              </div>
+              <div class="setting split inputs">
+                <input id="career-matches" type="number" placeholder="Matches in Career" min="1" step="1" />
+                <button id="estimate-go">Estimate</button>
+              </div>
+            </div>
+            <details class="more">
+              <summary><svg class="i"><use href="#i-chevron" /></svg>How it works</summary>
+              <p>Add the chests you opened before the counter (a negative number removes some). Or type the matches shown in Fortnite → Career → Stats: the matches the counter has not seen count at your average. A new estimate replaces the old one.</p>
+            </details>
+            <div id="manual" class="table"></div>
+
+            <div class="danger-zone">
+              <div>
+                <h2>Start over</h2>
+                <p class="note">Match, Session and Total go back to 0 and the history is deleted. Settings stay.</p>
+              </div>
+              <button id="reset-stats" class="danger">Reset all stats…</button>
+            </div>
+          </section>
+
+          <p id="message"></p>
         </div>
-
-        <div class="card">
-          <div class="row head">
-            <span class="icon-tile"><svg class="i"><use href="#i-replay" /></svg></span>
-            <span class="titles"><span class="title">Replays</span><span class="sub-title">The exact count after each match</span></span>
-          </div>
-          <div id="replay-summary" class="summary" hidden></div>
-          <p class="status"><span id="replay-dot" class="dot"></span><span id="replay-status"></span></p>
-          <p class="hint">Needs Record Replays on in Fortnite (Settings → Game → Replays). FPS drops? Turn it off: the live count works without it.</p>
-          <div class="row replay-files">
-            <span id="replay-files" class="hint"></span>
-            <button id="clean-replays">Clean up…</button>
-          </div>
-          <div class="divider"></div>
-          <label class="row switch-row">
-            <span class="titles"><span class="title">Treasure hunt matches only</span><span class="sub-title">Ranked, Reload, other modes and Creative are listed but stay out of your totals</span></span>
-            <input id="only-hunt" type="checkbox" class="switch" />
-          </label>
-        </div>
-      </section>
-
-      <section class="tab" id="tab-controls">
-        <div class="card">
-          <div class="row head">
-            <span class="icon-tile"><svg class="i"><use href="#i-keyboard" /></svg></span>
-            <span class="titles"><span class="title">Keyboard</span><span class="sub-title">Click a key, then press the new one</span></span>
-          </div>
-          <div class="bind"><span>Add chest</span><button data-key="add"></button></div>
-          <div class="bind"><span>Undo</span><button data-key="undo"></button></div>
-          <div class="bind"><span>New match</span><button data-key="newMatch"></button></div>
-          <div class="bind"><span>Show / hide bar</span><button data-key="toggleBar"></button></div>
-          <p class="hint">Esc cancels. F1–F12 or the numpad work best: a letter or number key used here no longer reaches the game or the chat.</p>
-        </div>
-
-        <div class="card">
-          <div class="row head">
-            <span class="icon-tile"><svg class="i"><use href="#i-gamepad" /></svg></span>
-            <span class="titles"><span class="title">Controller</span><span class="sub-title">One button or a combination</span></span>
-          </div>
-          <p class="status"><span id="pad-dot" class="dot"></span><span id="pad-status"></span></p>
-          <div class="bind">
-            <span>Add chest</span><button data-pad="add"></button><button class="icon" data-clear="add" title="Clear"><svg class="i"><use href="#i-close" /></svg></button>
-          </div>
-          <div class="bind">
-            <span>Undo</span><button data-pad="undo"></button><button class="icon" data-clear="undo" title="Clear"><svg class="i"><use href="#i-close" /></svg></button>
-          </div>
-          <div class="bind">
-            <span>New match</span><button data-pad="newMatch"></button><button class="icon" data-clear="newMatch" title="Clear"><svg class="i"><use href="#i-close" /></svg></button>
-          </div>
-          <div class="bind">
-            <span>Show / hide bar</span><button data-pad="toggleBar"></button><button class="icon" data-clear="toggleBar" title="Clear"><svg class="i"><use href="#i-close" /></svg></button>
-          </div>
-          <p class="hint">I use View as Add chest LOL, it's up to you tho.</p>
-        </div>
-      </section>
-
-      <section class="tab" id="tab-look">
-        <div class="card">
-          <h3>Theme</h3>
-          <div class="themes">
-            <button data-theme-pick="dark"><span class="preview"><i>6</i><i>54</i><i>5,073</i></span><span class="name">Dark</span></button>
-            <button data-theme-pick="midnight"><span class="preview"><i>6</i><i>54</i><i>5,073</i></span><span class="name">Midnight</span></button>
-            <button data-theme-pick="storm"><span class="preview"><i>6</i><i>54</i><i>5,073</i></span><span class="name">Storm</span></button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Bar</h3>
-          <div class="slider">
-            <div class="row"><span>Background</span><span id="opacity-value" class="value"></span></div>
-            <input id="opacity" type="range" min="0" max="100" step="5" />
-          </div>
-          <label class="row switch-row">
-            <span class="titles"><span class="title">Show last matches</span><span class="sub-title">A second row with your last matches and average</span></span>
-            <input id="show-history" type="checkbox" class="switch" />
-          </label>
-          <label class="row switch-row">
-            <span class="titles"><span class="title">Cat mode</span><span class="sub-title">A cat with earphones finds your chests</span></span>
-            <input id="cat" type="checkbox" class="switch" />
-          </label>
-          <label class="row switch-row">
-            <span class="titles"><span class="title">Lock position</span><span class="sub-title">Unlock, close settings and drag the bar</span></span>
-            <input id="lock" type="checkbox" class="switch" />
-          </label>
-        </div>
-
-        <div class="card">
-          <h3>Startup</h3>
-          <label class="row switch-row">
-            <span class="icon-tile small"><svg class="i"><use href="#i-power" /></svg></span>
-            <span class="titles"><span class="title">Open with Fortnite</span><span class="sub-title">Waits next to the clock, shows the bar while the game runs</span></span>
-            <input id="open-with-fortnite" type="checkbox" class="switch" />
-          </label>
-          <details class="more">
-            <summary>More</summary>
-            <p>Starts with Windows, hidden next to the clock, and shows the counter only while Fortnite runs. It hides a minute after the game closes, once the last replay is read. × on the bar only hides it; "Quit completely" (the icon next to the clock) stops it until you open it again.</p>
-          </details>
-          <label class="row switch-row">
-            <span class="icon-tile small"><svg class="i"><use href="#i-bell" /></svg></span>
-            <span class="titles"><span class="title">Notifications</span><span class="sub-title">Treasure Hours and treasures found</span></span>
-            <input id="notifications" type="checkbox" class="switch" />
-          </label>
-        </div>
-
-        <div class="card">
-          <h3>OBS / streaming</h3>
-          <p class="hint">The same numbers on a transparent page. In OBS: Sources → + → Browser → tick "Local file" → pick this file, width 420, height 110.</p>
-          <div class="row">
-            <code id="obs-file" class="path"></code>
-            <button id="copy-obs">Copy path</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Version</h3>
-          <div class="row">
-            <span id="update-status" class="hint"></span>
-            <button id="install-update" class="primary" hidden><svg class="i"><use href="#i-download" /></svg>Update</button>
-          </div>
-          <div id="update-bar" class="update-bar" hidden><div id="update-fill" class="update-fill"></div></div>
-        </div>
-
-        <button id="reset" class="quiet">Reset all settings</button>
-      </section>
-
-      <section class="tab" id="tab-stats">
-        <div class="hero wide">
-          <div class="hero-week">
-            <span id="week-chip" class="chip"></span>
-            <h2 id="week-title">Treasure hunt</h2>
-            <p id="week-ends" class="with-icon"></p>
-          </div>
-          <div id="hour-banner" class="banner"></div>
-        </div>
-
-        <div id="kpis" class="kpis wide"></div>
-
-        <div class="card">
-          <h3>Your chances</h3>
-          <div id="chances" class="chances"></div>
-          <p class="hint">The chance each prize has dropped for you at least once. Weekly prizes count this week's chests, the others the whole hunt. Chests opened in a Treasure Hour count at its boosted odds.</p>
-        </div>
-
-        <div class="card">
-          <h3>Report</h3>
-          <div id="kinds" class="kinds"></div>
-          <div id="report" class="table"></div>
-          <div id="days" class="days"></div>
-        </div>
-
-        <div class="card wide">
-          <h3>Collection</h3>
-          <div id="collection"></div>
-          <p class="hint">Gold border: found in your replays. Got one another way? Click it to tick it.</p>
-        </div>
-
-        <div class="card">
-          <h3>Chests from before</h3>
-          <div class="row inputs">
-            <input id="add-chests" type="number" placeholder="Chests" step="1" />
-            <button id="add-chests-go">Add</button>
-          </div>
-          <div class="row inputs">
-            <input id="career-matches" type="number" placeholder="Matches in Career" min="1" step="1" />
-            <button id="estimate-go">Estimate</button>
-          </div>
-          <p class="hint">Add the chests you opened before the counter (a negative number removes some). Or type the matches shown in Fortnite → Career → Stats: the matches it has not seen count at your average. A new estimate replaces the old one.</p>
-          <div id="manual"></div>
-        </div>
-
-        <div class="card danger-zone">
-          <h3>Start over</h3>
-          <p class="hint">Match, Session and Total go back to 0 and the match history is deleted. Your settings stay.</p>
-          <button id="reset-stats" class="danger">Reset all stats…</button>
-        </div>
-      </section>
-
-      <p id="message"></p>
+      </div>
 
       <!-- asks before wiping stats or cleaning up replays; "Cancel" is the safe choice and has the focus -->
       <div id="confirm" class="modal" hidden>
         <div class="dialog" role="alertdialog" aria-labelledby="confirm-title">
-          <h4 id="confirm-title"></h4>
+          <h2 id="confirm-title" class="dialog-title"></h2>
           <p id="confirm-text"></p>
           <div class="buttons">
             <button id="confirm-cancel">Cancel</button>
-            <button id="confirm-yes" class="danger">Reset</button>
+            <button id="confirm-yes" class="danger solid">Reset</button>
           </div>
         </div>
       </div>
